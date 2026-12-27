@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | UDBHABANI 2027</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="./udbhabani2027.html" class="logo">
+            UDBHABANI<span>.</span>
+            <b class="logo-edition">5.0</b>
+        </a>
+
+        <nav>
+            <a href="./udbhabani2027.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="events.html">Events</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="team.html">Our Team</a>
+            <a href="sponsors.html">Sponsors</a>
+            <a href="announcements.html">Announcements</a>
+        </nav>
+
+        <a href="register.html" class="nav-btn">REGISTER</a>
+    </header>
+
+
+    <!-- ORIGINAL REGISTRATION SECTION -->
+
+    <section class="registration-section" id="register">
+
+        <div class="registration-heading">
+            <p>06 / JOIN THE FEST</p>
+            <h2>REGISTER <span>NOW</span></h2>
+            <p>Be a part of UDBHABANI 2027. Register and showcase your talent.</p>
+        </div>
+
+        <form class="registration-form" id="registrationForm">
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address *</label>
+                    <input type="email" placeholder="Enter your email" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Mobile Number *</label>
+                    <input type="tel" placeholder="Enter mobile number" required>
+                </div>
+
+                <div class="form-group">
+                    <label>College / Institution *</label>
+                    <input type="text" placeholder="Enter your college name" required>
+                </div>
+            </div>
+
+            <!-- COURSE TYPE -->
+<div class="form-group">
+    <label>Course Type *</label>
+
+    <select id="courseType" required>
+        <option value="">Select course type</option>
+        <option value="UG">UG (Undergraduate)</option>
+        <option value="Dual">Dual Degree (B.Tech + M.Tech)</option>
+        <option value="PG">PG (Postgraduate)</option>
+        <option value="PhD">PhD</option>
+        <option value="Other">Other</option>
+    </select>
+</div>
+
+<div class="form-group" id="otherCourseGroup" hidden>
+    <label>Specify Course *</label>
+    <input type="text" id="otherCourse"
+           placeholder="Enter your course name">
+</div>
+
+<!-- DEPARTMENT AND YEAR -->
+<div class="form-row">
+
+    <div class="form-group">
+        <label>Department *</label>
+
+        <select id="department" required>
+            <option value="">Select department</option>
+            <option>Civil Engineering</option>
+            <option>Mechanical Engineering</option>
+            <option>Electrical Engineering</option>
+            <option>Computer Science and Technology</option>
+            <option>Electronics and Telecommunication Engineering</option>
+            <option>Architecture</option>
+            <option>Information Technology</option>
+            <option>Metallurgy</option>
+            <option>Mining Engineering</option>
+            <option>Aerospace Engineering</option>
+            <option>Other</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Year of Study *</label>
+
+        <select id="studyYear" required>
+            <option value="">Select year</option>
+        </select>
+    </div>
+
+</div>
+
+<!-- OTHER DEPARTMENT -->
+<div class="form-group" id="otherDepartmentGroup" hidden>
+    <label>Specify Department *</label>
+    <input type="text" id="otherDepartment"
+           placeholder="Enter your department name">
+</div>
+
+<!-- OTHER YEAR -->
+<div class="form-group" id="customYearGroup" hidden>
+    <label>Specify Year of Study *</label>
+    <input type="text" id="customYear"
+           placeholder="e.g. 7th Year">
+</div>
+
+            <div class="form-group">
+    <label>Registration Type *</label>
+    <select id="registrationType" required>
+        <option value="">Select registration type</option>
+        <option>Individual</option>
+        <option>Team</option>
+    </select>
+</div>
+
+            <div class="form-group">
+    <label>Select Events *</label>
+
+    <div class="event-checkboxes" id="eventCheckboxes">
+        <p>Loading available events...</p>
+    </div>
+</div>
+
+            <div class="form-row">
+    <div class="form-group">
+        <label>Team Name</label>
+        <input type="text" placeholder="Enter team name (if applicable)">
+    </div>
+
+    <div class="form-group">
+        <label>Number of Team Members</label>
+        <select id="teamMembers" required>
+            <option value="">Select number</option>
+        </select>
+    </div>
+</div>
+
+            <div class="form-group">
+                <label>Special Requirements (Optional)</label>
+                <textarea rows="4" placeholder="Write here..."></textarea>
+            </div>
+
+            <button type="submit" class="registration-submit">
+                SUBMIT REGISTRATION →
+            </button>
+
+            <p id="registrationMessage"></p>
+
+        </form>
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2027 UDBHABANI 5.0 | Civil Engineering Department, IIEST Shibpur</p>
+        <p>ENGINEERING IDEAS. BUILDING TOMORROW.</p>
+    </footer>
+
+<script src="script.js"></script>
+
+<script>
+    const regType = document.getElementById("registrationType");
+    const members = document.getElementById("teamMembers");
+
+    function changeMembers() {
+
+        members.innerHTML =
+            '<option value="">Select number</option>';
+
+        members.disabled = true;
+
+        if (regType.value === "Individual") {
+
+            members.innerHTML =
+                '<option value="1">1</option>';
+
+            members.value = "1";
+
+        } else if (regType.value === "Team") {
+
+            members.disabled = false;
+
+            for (let i = 2; i <= 6; i++) {
+                members.add(new Option(i, i));
+            }
+        }
+    }
+
+    regType.addEventListener("change", changeMembers);
+
+    changeMembers();
+</script>
+<script>
+const courseType = document.getElementById("courseType");
+const department = document.getElementById("department");
+const studyYear = document.getElementById("studyYear");
+
+const otherCourseGroup = document.getElementById("otherCourseGroup");
+const otherCourse = document.getElementById("otherCourse");
+
+const otherDepartmentGroup = document.getElementById("otherDepartmentGroup");
+const otherDepartment = document.getElementById("otherDepartment");
+
+const customYearGroup = document.getElementById("customYearGroup");
+const customYear = document.getElementById("customYear");
+
+function showCustomYear() {
+    const isOther = studyYear.value === "Other";
+
+    customYearGroup.hidden = !isOther;
+    customYear.required = isOther;
+
+    if (!isOther) {
+        customYear.value = "";
+    }
+}
+
+function updateStudyYear() {
+
+    const course = courseType.value;
+    const dept = department.value;
+
+    // Other course
+    const isOtherCourse = course === "Other";
+
+    otherCourseGroup.hidden = !isOtherCourse;
+    otherCourse.required = isOtherCourse;
+
+    if (!isOtherCourse) {
+        otherCourse.value = "";
+    }
+
+    // Other department
+    const isOtherDepartment = dept === "Other";
+
+    otherDepartmentGroup.hidden = !isOtherDepartment;
+    otherDepartment.required = isOtherDepartment;
+
+    if (!isOtherDepartment) {
+        otherDepartment.value = "";
+    }
+
+    // Reset year dropdown
+    studyYear.innerHTML =
+        '<option value="">Select Year of Study</option>';
+
+    let maxYear = 0;
+
+    if (course === "UG") {
+        maxYear = dept === "Architecture" ? 5 : 4;
+    } else if (course === "Dual") {
+        maxYear = 5;
+    } else if (course === "PG") {
+        maxYear = 2;
+    } else if (course === "PhD") {
+        maxYear = 6;
+    }
+
+    const years = [
+        "1st Year",
+        "2nd Year",
+        "3rd Year",
+        "4th Year",
+        "5th Year",
+        "6th Year"
+    ];
+
+    for (let i = 0; i < maxYear; i++) {
+        studyYear.add(new Option(years[i], years[i]));
+    }
+
+    if (course) {
+        studyYear.add(new Option("Other", "Other"));
+    }
+
+    if (isOtherCourse) {
+        studyYear.value = "Other";
+    }
+
+    showCustomYear();
+}
+
+courseType.addEventListener("change", updateStudyYear);
+department.addEventListener("change", updateStudyYear);
+studyYear.addEventListener("change", showCustomYear);
+
+updateStudyYear();
+</script>
+</body>
+</html>

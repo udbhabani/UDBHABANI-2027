@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Announcements | UDBHABANI 2027</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            background: #080d18;
+            color: white;
+        }
+
+        .announcement-page {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 85px 25px 80px;
+            min-height: 80vh;
+        }
+
+        .announcement-heading {
+            margin-bottom: 45px;
+        }
+
+        .announcement-heading p {
+            color: #58a6ff;
+            letter-spacing: 3px;
+        }
+
+        .announcement-heading h1 {
+            font-size: clamp(36px, 6vw, 65px);
+            margin: 15px 0;
+        }
+
+        .announcement-heading h1 span {
+            color: #58a6ff;
+        }
+
+        .back-home-btn {
+            display: inline-block;
+            margin-bottom: 35px;
+            padding: 12px 22px;
+            background: #101a2b;
+            border: 1px solid #58a6ff;
+            border-radius: 6px;
+            color: #58a6ff;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: 0.3s ease;
+        }
+
+        .back-home-btn:hover {
+            background: #58a6ff;
+            color: #080d18;
+            transform: translateX(-4px);
+        }
+
+        .announcement-card {
+            background: #101a2b;
+            border: 1px solid #26344b;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .announcement-card h2 {
+            display: inline-block;
+            margin: 0 0 12px;
+            color: white;
+        }
+
+        .announcement-number {
+            display: inline-block;
+            color: #58a6ff;
+            font-size: 28px;
+            font-weight: bold;
+            margin-right: 15px;
+            vertical-align: middle;
+            letter-spacing: 1px;
+        }
+
+        .announcement-date {
+            color: #58a6ff;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .announcement-content {
+            color: #c4ccda;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+
+        .announcement-status {
+            color: #aab6ca;
+            text-align: center;
+            padding: 35px;
+        }
+
+        .announcement-document {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #30445e;
+            border-radius: 10px;
+            background: rgba(35, 55, 80, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .document-name {
+            color: #d5e5f7;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .view-pdf-btn {
+            display: inline-block;
+            padding: 10px 18px;
+            background: #00bfff;
+            color: #080d18;
+            border-radius: 7px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .view-pdf-btn:hover {
+            background: #ffffff;
+        }
+
+        @media (max-width: 600px) {
+            .announcement-page {
+                padding: 120px 18px 60px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="./udbhabani2027.html" class="logo">
+        UDBHABANI<span>.</span>
+        <b class="logo-edition">5.0</b>
+    </a>
+
+    <nav>
+        <a href="./udbhabani2027.html">Home</a>
+        <a href="./about.html">About</a>
+        <a href="./events.html">Events</a>
+        <a href="./gallery.html">Gallery</a>
+        <a href="./team.html">Our Team</a>
+        <a href="./sponsors.html">Sponsors</a>
+        <a href="./announcements.html">Announcements</a>
+    </nav>
+
+    <a href="./register.html" class="nav-btn">REGISTER</a>
+</header>
+
+<main class="announcement-page">
+
+    <a href="./udbhabani2027.html" class="back-home-btn">
+        ← BACK TO HOME
+    </a>
+
+    <div class="announcement-heading">
+        <p>06 / LATEST UPDATES</p>
+        <h1>OFFICIAL <span>ANNOUNCEMENTS.</span></h1>
+        <p>Stay updated with the latest news from UDBHABANI 2027.</p>
+    </div>
+
+    <div id="announcementList">
+        <p class="announcement-status">Loading announcements...</p>
+    </div>
+
+</main>
+
+<footer>
+    © 2027 UDBHABANI | Civil Engineering Department,
+    IIEST Shibpur
+</footer>
+
+<script>
+const ANNOUNCEMENT_API =
+"https://script.google.com/macros/s/AKfycby4nmqEa6z9u0NHqAyCPjHbpupcwwyp4PT5MzEsQITvSAo2D3KACmDU7QYEK6HvuWYR/exec?view=announcements";
+
+const announcementList = document.getElementById("announcementList");
+
+fetch(ANNOUNCEMENT_API)
+.then(response => {
+    if (!response.ok) {
+        throw new Error("Unable to connect to server.");
+    }
+    return response.json();
+})
+.then(announcements => {
+    announcementList.innerHTML = "";
+
+    if (!announcements.length) {
+        announcementList.innerHTML =
+            '<p class="announcement-status">No announcements available at the moment. Please check back later.</p>';
+        return;
+    }
+
+    announcements.forEach((announcement, index) => {
+        const card = document.createElement("article");
+        card.className = "announcement-card";
+
+        const number = document.createElement("span");
+        number.className = "announcement-number";
+        number.textContent = String(index + 1).padStart(2, "0");
+
+        const title = document.createElement("h2");
+        title.textContent =
+            announcement.Title || announcement.title || "Announcement";
+
+        const date = document.createElement("p");
+        date.className = "announcement-date";
+        date.textContent = announcement.Date || announcement.date || "";
+
+        const content = document.createElement("p");
+        content.className = "announcement-content";
+        content.textContent =
+            announcement.Content || announcement.content || "";
+
+        card.appendChild(number);
+        card.appendChild(title);
+        card.appendChild(date);
+        card.appendChild(content);
+
+        const documentURL =
+            announcement.DocumentURL || announcement.documentURL;
+
+        if (documentURL) {
+            const documentSection = document.createElement("div");
+            documentSection.className = "announcement-document";
+
+            const documentName = document.createElement("span");
+            documentName.className = "document-name";
+            documentName.textContent =
+                announcement.DocumentName ||
+                announcement.documentName ||
+                "Official Document";
+
+            const viewButton = document.createElement("a");
+            viewButton.className = "view-pdf-btn";
+            viewButton.href = documentURL;
+            viewButton.target = "_blank";
+            viewButton.rel = "noopener noreferrer";
+            viewButton.textContent = "View PDF";
+
+            documentSection.appendChild(documentName);
+            documentSection.appendChild(viewButton);
+            card.appendChild(documentSection);
+        }
+
+        announcementList.appendChild(card);
+    });
+})
+.catch(error => {
+    announcementList.innerHTML =
+        '<p class="announcement-status">Unable to load announcements. Please try again later.</p>';
+    console.error(error);
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | UDBHABANI 2027</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <a href="./udbhabani2027.html" class="logo">
+            UDBHABANI<span>.</span>
+            <b class="logo-edition">5.0</b>
+        </a>
+
+        <nav>
+            <a href="./udbhabani2027.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="events.html">Events</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="team.html">Our Team</a>
+            <a href="sponsors.html">Sponsors</a>
+            <a href="announcements.html">Announcements</a>
+
+            <a href="https://script.google.com/macros/s/AKfycby4nmqEa6z9u0NHqAyCPjHbpupcwwyp4PT5MzEsQITvSAo2D3KACmDU7QYEK6HvuWYR/exec?view=admin" class="admin-link">
+                <i class="fas fa-user-shield"></i> Admin
+            </a>
+        </nav>
+
+        <a href="register.html" class="nav-btn">REGISTER</a>
+
+    </header>
+
+    <main>
+
+        <section class="gallery-section" id="gallery">
+
+            <div class="gallery-heading">
+                <p>03 / OUR MEMORIES</p>
+
+                <h2>Moments From <span>UDBHABANI</span></h2>
+
+                <p class="gallery-description">
+                    A glimpse of creativity, innovation and unforgettable engineering moments.
+                </p>
+            </div>
+
+            <div class="gallery-grid" id="dynamic-gallery-grid">
+                <p class="gallery-loading">Loading gallery photos...</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        © 2027 UDBHABANI | Civil Engineering Department,
+        IIEST Shibpur
+    </footer>
+
+    <script>
+        function renderGallery(data) {
+            console.log("GALLERY CALLBACK WORKING", data);
+
+            const grid = document.getElementById("dynamic-gallery-grid");
+
+            if (!grid) return;
+
+            if (!Array.isArray(data) || data.length === 0) {
+                grid.innerHTML = "<p>No gallery photos available yet.</p>";
+                return;
+            }
+
+            grid.innerHTML = data.map((category, categoryIndex) => {
+                return category.photos.map(photo => `
+                    <div class="gallery-item">
+                        <img src="${escapeGalleryHTML(photo.photoURL)}"
+                             alt="${escapeGalleryHTML(photo.photoTitle)}"
+                             loading="lazy">
+
+                        <div class="gallery-overlay">
+                            <span>${String(categoryIndex + 1).padStart(2, "0")} / ${escapeGalleryHTML(category.categoryName)}</span>
+                            <h3>${escapeGalleryHTML(photo.photoTitle)}</h3>
+                        </div>
+                    </div>
+                `).join("");
+            }).join("");
+        }
+
+        function escapeGalleryHTML(value) {
+            return String(value || "").replace(/[&<>"']/g, char => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[char]);
+        }
+    </script>
+
+    <script src="https://script.google.com/macros/s/AKfycby4nmqEa6z9u0NHqAyCPjHbpupcwwyp4PT5MzEsQITvSAo2D3KACmDU7QYEK6HvuWYR/exec?view=gallery&callback=renderGallery"></script>
+
+</body>
+</html>

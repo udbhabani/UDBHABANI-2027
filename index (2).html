@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UDBHABANI | Civil Engineering Fest</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+    try {
+        if (sessionStorage.getItem("udbhabaniIntroPlayed") === "true") {
+            document.documentElement.classList.add("intro-already-played");
+        } else {
+            sessionStorage.setItem("udbhabaniIntroPlayed", "true");
+        }
+    } catch (error) {
+        console.log("Session storage unavailable.");
+    }
+</script>
+</head>
+<body>
+
+<!-- UDBHABANI INTRO SCREEN -->
+<div class="intro-screen" id="introScreen">
+
+    <div class="blueprint-grid"></div>
+
+    <div class="intro-content">
+        <p class="intro-label">IIEST SHIBPUR PRESENTS</p>
+
+        <h1 class="intro-title">UDBHABANI</h1>
+        <div class="intro-edition">
+    <span>5.0</span>
+    <small>EDITION</small>
+</div>
+
+        <div class="intro-line"></div>
+
+        <h2 class="intro-year">2027</h2>
+
+        <p class="intro-tagline">
+            ENGINEERING IDEAS. BUILDING TOMORROW.
+        </p>
+
+        <div class="loading-bar">
+            <div class="loading-progress"></div>
+        </div>
+
+        <p class="loading-text">PREPARING THE EXPERIENCE...</p>
+    </div>
+
+</div>
+
+
+    
+<header class="navbar">
+    <button class="mobile-menu-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mainNavigation">
+    <span></span>
+    <span></span>
+    <span></span>
+</button>
+    <a href="./udbhabani2027.html" class="logo">
+        UDBHABANI<span>.</span>
+        <b class="logo-edition">5.0</b>
+    </a>
+
+    <nav id="mainNavigation">
+        <a href="./udbhabani2027.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="events.html">Events</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="team.html">Our Team</a>
+        <a href="sponsors.html">Sponsors</a>
+        <a href="announcements.html">Announcements</a>
+      <a href="register.html" class="mobile-register-link">
+    Registration
+</a>
+
+<a href="https://script.google.com/macros/s/AKfycby4nmqEa6z9u0NHqAyCPjHbpupcwwyp4PT5MzEsQITvSAo2D3KACmDU7QYEK6HvuWYR/exec?view=admin"
+   class="admin-link"
+   target="_blank"
+   rel="noopener noreferrer">
+    Admin
+</a>
+</nav>
+
+        <div class="navbar-actions">
+            <a href="register.html" class="nav-btn">REGISTER</a>
+
+    <div class="notification-wrapper" id="notificationWrapper">
+
+        <button
+            type="button"
+            class="notification-bell"
+            id="notificationBell"
+            aria-label="Notifications"
+            aria-expanded="false">
+
+            <svg width="24" height="24"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <path d="M18 8a6 6 0 0 0-12 0
+                         c0 7-3 7-3 9h18
+                         c0-2-3-2-3-9"/>
+
+                <path d="M10 20a2 2 0 0 0 4 0"/>
+
+            </svg>
+
+            <span class="notification-count"
+                  id="notificationCount"
+                  hidden>0</span>
+
+        </button>
+
+        <div class="notification-panel"
+             id="notificationPanel"
+             hidden>
+
+            <div class="notification-header">
+                <h3>Notifications</h3>
+
+                <button type="button" id="markAllRead">
+                    Mark all as read
+                </button>
+            </div>
+
+            <div class="notification-list"
+                 id="notificationList">
+                <p>Loading notifications...</p>
+            </div>
+
+            <a href="announcements.html"
+               class="notification-view-all">
+                View all announcements →
+            </a>
+
+        </div>
+
+    </div>
+
+    
+
+</div>
+</header>
+
+
+    <main>
+        <section class="hero" id="home">
+<div class="storm-overlay" aria-hidden="true">
+
+    <div class="storm-illumination"></div>
+<!-- INTRA-CLOUD THUNDERSTORM -->
+<div class="cloud-lightning"></div>
+<div class="cloud-lightning-secondary"></div>
+<div class="storm-screen-flash"></div>
+    <svg class="storm-bolt"
+         viewBox="0 0 1600 900"
+         preserveAspectRatio="none">
+
+        <defs>
+            <filter id="stormGlow"
+                    x="-100%" y="-100%"
+                    width="300%" height="300%">
+                <feGaussianBlur stdDeviation="7"/>
+            </filter>
+
+            <g id="stormChannels" fill="none"
+               stroke-linecap="round"
+               stroke-linejoin="round">
+
+                <!-- Main lightning channel -->
+                <path d="M 1060,-20
+                    L 1042,38 1051,57 1016,96
+                    1024,119 984,153 991,178
+                    954,211 966,233 925,268
+                    936,289 900,323 908,344
+                    865,384 872,407 832,452"/>
+
+                <!-- Secondary branches -->
+                <path d="M 1016,96 L 973,111 951,143
+                    920,150 900,180 869,194"/>
+
+                <path d="M 984,153 L 1030,169 1055,199
+                    1081,205 1108,244 1140,260"/>
+
+                <path d="M 954,211 L 913,224 888,253
+                    858,262 835,290"/>
+
+                <path d="M 900,323 L 947,333 972,362
+                    1006,373 1031,402"/>
+            </g>
+
+            <g id="stormTwigs" fill="none"
+               stroke-linecap="round">
+                <path d="M 951,143 L 943,169 919,184 909,207"/>
+                <path d="M 1055,199 L 1050,228 1066,248 1061,268"/>
+                <path d="M 888,253 L 879,281 854,300"/>
+                <path d="M 972,362 L 963,389 978,413"/>
+                <path d="M 1042,38 L 1090,60 1105,91 1141,110"/>
+            </g>
+        </defs>
+
+        <g class="storm-strike">
+            <use href="#stormChannels"
+                 stroke="#247aff" stroke-width="22"
+                 filter="url(#stormGlow)"/>
+
+            <use href="#stormChannels"
+                 stroke="#81caff" stroke-width="5"/>
+
+            <use href="#stormChannels"
+                 stroke="#ffffff" stroke-width="2.2"/>
+
+            <use href="#stormTwigs"
+                 stroke="#9bdcff" stroke-width="1.4"/>
+        </g>
+
+        <circle class="storm-impact"
+                cx="832" cy="452" r="22"
+                fill="#d4f3ff"
+                filter="url(#stormGlow)"/>
+
+        <g class="storm-shards"
+           fill="#bde8ff" stroke="white"
+           stroke-width="1">
+
+            <path style="--x:-130px; --y:-65px; --r:-95deg"
+                  d="M 826,450 l -25,-10 9,22 Z"/>
+
+            <path style="--x:110px; --y:-90px; --r:110deg"
+                  d="M 838,447 l 19,-20 -4,25 Z"/>
+
+            <path style="--x:-90px; --y:100px; --r:150deg"
+                  d="M 828,459 l -15,20 22,-9 Z"/>
+
+            <path style="--x:150px; --y:50px; --r:190deg"
+                  d="M 842,454 l 24,6 -16,11 Z"/>
+
+            <path style="--x:-160px; --y:25px; --r:-130deg"
+                  d="M 818,453 l -19,5 15,9 Z"/>
+
+            <path style="--x:35px; --y:125px; --r:210deg"
+                  d="M 836,465 l 11,18 -18,4 Z"/>
+        </g>
+
+    </svg>
+</div>
+            <div class="hero-content">
+                <p class="edition">
+    <span class="hero-edition">5.0 EDITION</span>
+    IIEST SHIBPUR PRESENTS
+</p>
+
+                <h1>
+                    UDBHABANI
+                    <span>2027</span>
+                </h1>
+
+                <p class="tagline">
+                    ENGINEERING IDEAS. BUILDING TOMORROW.
+                </p>
+
+                <p class="description">
+                    Celebrating creativity, innovation and the
+                    spirit of Civil Engineering.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#events" class="primary-btn">
+                        EXPLORE THE FEST ↗
+                    </a>
+
+                    <a href="#about" class="secondary-btn">
+                        DISCOVER MORE
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-bottom">
+                <span>CIVIL ENGINEERING DEPARTMENT</span>
+                <span>IIEST SHIBPUR · HOWRAH, INDIA</span>
+                <span>EST. 1856</span>
+            </div>
+
+        </section>
+
+
+
+
+
+
+        
+<!-- UDBHABANI EVENTS SECTION -->
+
+
+<!-- SPONSORS SECTION -->
+
+
+
+<!-- REGISTRATION SECTION -->
+
+
+    <footer>
+        © 2027 UDBHABANI | Civil Engineering Department,
+        IIEST Shibpur
+    </footer>
+
+    <script src="script.js"></script>
+<script src="notifications.js"></script>
+    <script>
+function renderGallery(data) {
+    console.log("GALLERY CALLBACK WORKING", data);
+    const grid = document.getElementById("dynamic-gallery-grid");
+
+    if (!grid) return;
+
+    if (!Array.isArray(data) || data.length === 0) {
+        grid.innerHTML = "<p>No gallery photos available yet.</p>";
+        return;
+    }
+
+    grid.innerHTML = data.map((category, categoryIndex) => {
+        return category.photos.map(photo => `
+            <div class="gallery-item">
+                <img src="${escapeGalleryHTML(photo.photoURL)}"
+                     alt="${escapeGalleryHTML(photo.photoTitle)}"
+                     loading="lazy">
+
+                <div class="gallery-overlay">
+                    <span>${String(categoryIndex + 1).padStart(2, "0")} / ${escapeGalleryHTML(category.categoryName)}</span>
+                    <h3>${escapeGalleryHTML(photo.photoTitle)}</h3>
+                </div>
+            </div>
+        `).join("");
+    }).join("");
+}
+
+function escapeGalleryHTML(value) {
+    return String(value || "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+</script>
+
+<script src="https://script.google.com/macros/s/AKfycby4nmqEa6z9u0NHqAyCPjHbpupcwwyp4PT5MzEsQITvSAo2D3KACmDU7QYEK6HvuWYR/exec?view=gallery&callback=renderGallery"></script>
+</body>
+</html>

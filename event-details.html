@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Event Details | UDBHABANI 2027</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 20px;
+            background: #080d18;
+            color: white;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+        }
+
+        .details-container {
+            max-width: 850px;
+            margin: 70px auto;
+            padding: 40px;
+            background: #111b2d;
+            border: 1px solid #26344b;
+            border-radius: 14px;
+        }
+
+        .section-label {
+            color: #ff7a18;
+            letter-spacing: 3px;
+            font-size: 13px;
+        }
+
+        h1 {
+            font-size: clamp(30px, 6vw, 48px);
+            margin: 20px 0;
+        }
+
+        .event-date {
+            color: #ff9b48;
+            margin-bottom: 30px;
+        }
+
+        .event-content {
+            color: #c5ccda;
+            line-height: 1.9;
+            white-space: pre-wrap;
+        }
+
+        .event-information {
+            margin-top: 35px;
+            border-top: 1px solid #26344b;
+            padding-top: 25px;
+        }
+
+        .event-information p {
+            line-height: 1.8;
+            color: #c5ccda;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 35px;
+            padding: 14px 22px;
+            background: #ff7a18;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .status-message {
+            color: #c5ccda;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="details-container">
+
+        <p class="section-label">UDBHABANI 2027 / EVENT DETAILS</p>
+
+        <h1 id="eventTitle">Loading Event...</h1>
+
+        <p class="event-date" id="eventDate"></p>
+
+        <div class="event-content" id="eventDescription">
+            Please wait...
+        </div>
+
+        <div class="event-information" id="eventInformation"></div>
+
+        <a href="events.html" class="back-button">
+            ← BACK TO EVENTS
+        </a>
+
+    </div>
+
+    <script>
+        const API_URL =
+        "https://script.google.com/macros/s/AKfycby4nmqEa6z9u0NHqAyCPjHbpupcwwyp4PT5MzEsQITvSAo2D3KACmDU7QYEK6HvuWYR/exec";
+
+        const params = new URLSearchParams(window.location.search);
+
+        const eventID = params.get("id");
+        const eventName = params.get("name");
+
+        function showEvent(event) {
+
+            document.getElementById("eventTitle").textContent =
+                event.EventName;
+
+            document.getElementById("eventDate").textContent =
+                event.Date ? "Date: " + event.Date : "Date: To be announced";
+
+            document.getElementById("eventDescription").textContent =
+                event.Description || "Event details will be announced soon.";
+
+            document.getElementById("eventInformation").innerHTML = "";
+
+            const details = [
+                ["Category", event.Category],
+                ["Time", event.Time],
+                ["Venue", event.Venue],
+                ["Registration Fee", event.RegistrationFee],
+                ["Rules", event.Rules]
+            ];
+
+            details.forEach(function(detail) {
+
+                if (!detail[1]) return;
+
+                const paragraph = document.createElement("p");
+                const strong = document.createElement("strong");
+
+                strong.textContent = detail[0] + ": ";
+
+                paragraph.appendChild(strong);
+                paragraph.appendChild(
+                    document.createTextNode(detail[1])
+                );
+
+                document.getElementById("eventInformation")
+                    .appendChild(paragraph);
+
+            });
+        }
+
+        function loadEventDetails(events) {
+
+            const selectedEvent = events.find(function(event) {
+
+                if (eventID) {
+                    return event.EventID === eventID;
+                }
+
+                return event.EventName &&
+                    event.EventName.toLowerCase() ===
+                    (eventName || "").toLowerCase();
+
+            });
+
+            if (selectedEvent) {
+                showEvent(selectedEvent);
+                return;
+            }
+
+            document.getElementById("eventTitle").textContent =
+                eventName || "Event Not Found";
+
+            document.getElementById("eventDate").textContent =
+                "Date: To be announced";
+
+            document.getElementById("eventDescription").textContent =
+                "Full event details will be announced soon.";
+        }
+
+        function loadEvents() {
+
+            const callbackName =
+                "eventDetailsCallback_" + Date.now();
+
+            const script = document.createElement("script");
+
+            window[callbackName] = function(events) {
+
+                script.remove();
+                delete window[callbackName];
+
+                loadEventDetails(
+                    Array.isArray(events) ? events : []
+                );
+
+            };
+
+            script.onerror = function() {
+
+                script.remove();
+                delete window[callbackName];
+
+                document.getElementById("eventTitle").textContent =
+                    "Unable to load event";
+
+                document.getElementById("eventDescription").textContent =
+                    "Please try again later.";
+
+            };
+
+            script.src =
+                API_URL +
+                "?view=events&callback=" +
+                callbackName;
+
+            document.body.appendChild(script);
+        }
+
+        loadEvents();
+    </script>
+
+</body>
+</html>
